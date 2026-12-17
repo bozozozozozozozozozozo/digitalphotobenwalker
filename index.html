@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photography Portfolio Template</title>
+<meta name="claude:search" content="A blank student photography portfolio website template with a frosted glass look. Pages include Home with self portrait, My Work with five pieces, Genre Spotlight, Artist Statement and More. Layout mock-up for building a Google Site.">
+<style>
+:root{--bg1:#dfe9f3;--bg2:#f3e7ef;--ink:#1f2933;--muted:#5b6670;--glass:rgba(255,255,255,.45);--edge:rgba(255,255,255,.7);--slot:rgba(31,41,51,.28);--shadow:rgba(40,60,90,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1b2433;--bg2:#2a2036;--ink:#eef2f6;--muted:#a9b3be;--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.18);--slot:rgba(255,255,255,.3);--shadow:rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg1:#1b2433;--bg2:#2a2036;--ink:#eef2f6;--muted:#a9b3be;--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.18);--slot:rgba(255,255,255,.3);--shadow:rgba(0,0,0,.35)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed}
+body::before{content:"";position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(130,170,255,.45),transparent 70%);top:-80px;right:-80px;z-index:-1}
+body::after{content:"";position:fixed;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,200,.4),transparent 70%);bottom:-80px;left:-60px;z-index:-1}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-radius:20px;box-shadow:0 8px 30px var(--shadow)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:14px auto 0;max-width:1000px;width:calc(100% - 28px);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:600;letter-spacing:.02em}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--ink);text-decoration:none;padding:7px 13px;border-radius:999px;font-size:.92rem;transition:background .3s,color .3s}
+nav a:hover{background:var(--glass)}
+nav a.on{background:var(--ink);color:var(--bg1)}
+main{max-width:1000px;margin:24px auto 60px;padding:0 14px}
+.page{display:none}
+.page.show{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:500;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:500;margin:0 0 14px}
+h3{font-size:1.05rem;font-weight:600;margin:18px 0 6px}
+p.sub{color:var(--muted);margin:0 0 22px}
+.panel{padding:26px;margin-bottom:22px}
+.slot{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--slot);border-radius:16px;color:var(--muted);font-size:.9rem;padding:12px}
+.portrait{aspect-ratio:4/5;width:min(300px,100%);border-radius:24px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.img{aspect-ratio:4/3;width:100%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{min-height:90px;border:1px dashed var(--slot);border-radius:12px;padding:12px;color:var(--muted);font-size:.9rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.hero,.cols,.grid2{grid-template-columns:1fr}.portrait{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.page.show{animation:none}nav a{transition:none}}
+</style>
+</head>
+<body>
+<header class="glass">
+  <span class="brand">Your Name</span>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#work">My Work</a><a href="#genre">Genre Spotlight</a><a href="#statement">Artist Statement</a><a href="#more">More</a>
+  </nav>
+</header>
+<main>
+
+<section class="page" id="home">
+  <div class="glass panel hero">
+    <div class="slot portrait">Add your self portrait</div>
+    <div>
+      <h1>Your name</h1>
+      <p class="sub">Add a short welcome or tagline.</p>
+      <div class="box">Optional intro text</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="work">
+  <h1>My Work</h1>
+  <p class="sub">Four to five pieces from the semester.</p>
+  <div id="pieces"></div>
+</section>
+
+<section class="page" id="genre">
+  <h1>Genre Spotlight</h1>
+  <p class="sub">Your chosen genre and why you enjoy it.</p>
+  <div class="glass panel">
+    <h2>Genre name</h2>
+    <div class="grid2"><div class="slot img">Example image 1</div><div class="slot img">Example image 2</div></div>
+    <h3>Quick description</h3><div class="box">What is this genre?</div>
+    <h3>Why you enjoy it</h3><div class="box">Your explanation</div>
+  </div>
+</section>
+
+<section class="page" id="statement">
+  <h1>Artist Statement</h1>
+  <p class="sub">Answer each question below.</p>
+  <div class="glass panel" id="qs"></div>
+</section>
+
+<section class="page" id="more">
+  <h1>More</h1>
+  <p class="sub">Anything else you would like to share.</p>
+  <div class="glass panel"><div class="box" style="min-height:160px">Add extra information, links, or photos</div></div>
+</section>
+
+</main>
+<script>
+var pieces="";
+for(var i=1;i<=5;i++){
+  pieces+='<div class="glass panel"><h2>Piece '+i+' title</h2><div class="slot img">Add image '+i+'</div><div class="cols"><div><h3>Process and tools</h3><div class="box">How you made it</div></div><div><h3>Strengths</h3><div class="box">What works well</div><h3>One way to improve</h3><div class="box">What you would change</div></div></div></div>';
+}
+document.getElementById("pieces").innerHTML=pieces;
+var q=["Discuss your process this semester.","What have you learned?","What are your strengths leaving this class?","What is one thing you would like to focus on and improve, and why?","What are your favorite Photoshop tools, and what would you like to explore more?","What does your art mean to you?"];
+document.getElementById("qs").innerHTML=q.map(function(t){return "<h3>"+t+"</h3><div class='box'>Your answer</div>"}).join("");
+function route(){
+  var h=(location.hash||"#home").slice(1);
+  if(!document.getElementById(h))h="home";
+  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("show",p.id===h)});
+  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
